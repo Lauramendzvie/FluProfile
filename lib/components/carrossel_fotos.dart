@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class CarrosselFotos extends StatefulWidget {
-  // Agora passamos a lista como parâmetro para o componente ser reutilizável
   final List<String> imagens;
 
   const CarrosselFotos({super.key, required this.imagens});
@@ -11,13 +10,12 @@ class CarrosselFotos extends StatefulWidget {
 }
 
 class _CarrosselFotosState extends State<CarrosselFotos> {
-  // PageController continua aqui para controlar o movimento
   final PageController controller = PageController(viewportFraction: 0.35);
 
   @override
   void dispose() {
     controller
-        .dispose(); // Boa prática: descartar o controller quando não usar mais
+        .dispose();
     super.dispose();
   }
 
@@ -44,7 +42,6 @@ class _CarrosselFotosState extends State<CarrosselFotos> {
             child: PageView.builder(
               controller: controller,
               padEnds: false,
-              // Usamos widget.imagens para acessar a lista que vem de fora
               itemCount: widget.imagens.length,
               itemBuilder: (context, index) {
                 return Padding(
@@ -54,7 +51,6 @@ class _CarrosselFotosState extends State<CarrosselFotos> {
                       color: const Color(0xFF75CED3),
                       borderRadius: BorderRadius.circular(8),
                       image: DecorationImage(
-                        // Acessa o caminho da imagem na lista recebida
                         image: AssetImage(widget.imagens[index]),
                         fit: BoxFit.cover,
                       ),
